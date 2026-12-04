@@ -15,6 +15,7 @@ import os
 # import os and use it to get the Github repository secrets
 MY_EMAIL = os.environ.get("MY_EMAIL")
 MY_PASSWORD = os.environ.get("MY_PASSWORD")
+RECEIVER_EMIAL = os.environ.get("RECEIVER_EMAIL")
 now = dt.datetime.now()
 today = (now.month, now.day)
 
@@ -30,5 +31,5 @@ if today in birthdays_dict:
         connection.starttls()
         connection.login(user=my_email, password=my_password)
         connection.sendmail(from_addr=my_email,
-                            to_addrs="rayannooreldeen@gmail.com",
+                            to_addrs=RECEIVER_EMAIL,
                             msg=f"Subject:Happy Birthday\n\n{new_letters}")
