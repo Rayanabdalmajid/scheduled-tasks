@@ -29,7 +29,7 @@ if today in birthdays_dict:
         new_letters = letters.replace("[NAME]", birthdays_dict[today]["name"])
     with smtplib.SMTP("smtp.gmail.com", port=587) as connection:
         connection.starttls()
-        connection.login(user=my_email, password=my_password)
-        connection.sendmail(from_addr=my_email,
+        connection.login(user=MY_EMAIL, password=MY_PASSWORD)
+        connection.sendmail(from_addr=MY_EMAIL,
                             to_addrs=RECEIVER_EMAIL,
                             msg=f"Subject:Happy Birthday\n\n{new_letters}")
